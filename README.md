@@ -40,7 +40,7 @@ frand = float_from_bits(0x3F800000 | (seed >> 9)) - 1.0
 
 | Map view | Legend & controls |
 |---|---|
-| ![map](docs/screenshots/main.png) | ![legend](docs/screenshots/seed-variation.png) |
+![legend](docs/screenshots/seed-variation.png) |
 
 ## Project layout
 
