@@ -1,11 +1,11 @@
 {
   "name": "satisfactory-seed-generator",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Satisfactory 1.2+ Random World Seed Map Generator",
   "main": "main.js",
   "type": "commonjs",
   "scripts": {
-    "build": "esbuild src/demo.ts --bundle --outfile=dist/demo.js --format=esm --sourcemap",
+    "build": "esbuild src/demo.ts --bundle --outfile=dist/demo.js --format=iife --sourcemap",
     "typecheck": "tsc --noEmit",
     "serve": "python3 -m http.server 8080",
     "start": "electron .",

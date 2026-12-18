@@ -231,11 +231,6 @@ function drawWorld(canvas: HTMLCanvasElement, world: World, toggles: Toggles) {
       ctx.strokeStyle = '#ff8800';
       ctx.lineWidth = 2 * S;
       ctx.stroke();
-      // Label
-      ctx.fillStyle = '#ffff00';
-      ctx.font = 'bold 12px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(spawn.name, p.x, p.y - 14 * S);
     }
   }
 }
@@ -269,6 +264,8 @@ function buildStatsHTML(world: World, stats: ReturnType<SatisfactorySeedGenerato
 
 /** Build the interactive map key HTML (checkboxes drive the layer toggles) */
 function buildLegendHTML(toggles: Toggles): string {
+  const spawnLegend = `<div class="key-row spawn-legend"><span style="color:#ffb454">◉</span> Starting Location: Grass Fields (start spawn)</div>`;
+
   const resourceEntries = RESOURCE_KEYS.map(
     (name) =>
       `<label class="key-item key-toggle"><input type="checkbox" data-toggle-resource="${name}" ${
@@ -276,8 +273,7 @@ function buildLegendHTML(toggles: Toggles): string {
       }><span class="dot" style="background:${COLORS[name]}"></span>${name}</label>`
   ).join('');
 
-  const biomeEntries = Object.entries(BIOME_COLORS)
-    .map(
+  const biomeEntries = Object.entries(BIOME_COLORS)    .map(
       ([name, color]) =>
         `<span class="key-item"><span class="swatch" style="background:${color}"></span>${name}</span>`
     )
@@ -296,6 +292,7 @@ function buildLegendHTML(toggles: Toggles): string {
         <label class="key-item key-toggle"><input type="checkbox" data-toggle="fracking" ${toggles.fracking ? 'checked' : ''}><span class="ring"></span>Fracking cores</label>
         <label class="key-item key-toggle"><input type="checkbox" data-toggle="spawns" ${toggles.spawns ? 'checked' : ''}><span>🏠</span>Spawn points</label>
       </div>
+      ${spawnLegend}
     </div>
     <div class="key-section">
       <div class="key-section-head">
@@ -311,7 +308,6 @@ function buildLegendHTML(toggles: Toggles): string {
         <span class="pill-toggle" data-purity="1"><span>Impure</span></span>
         <span class="pill-toggle" data-purity="2"><span>Normal</span></span>
         <span class="pill-toggle" data-purity="4"><span>Pure</span></span>
-      </div>
       </div>
     </div>
     <div class="key-section">
