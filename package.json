@@ -1,0 +1,18 @@
+{
+  "name": "satisfactory-seed-generator",
+  "version": "0.1.0",
+  "description": "2D top-down HTML map seed generator for Satisfactory 1.2+ random game mode",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/demo.ts --bundle --outfile=dist/demo.js --format=esm --sourcemap",
+    "typecheck": "tsc --noEmit",
+    "serve": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}

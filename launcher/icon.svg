@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="gearGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD700"/>
+      <stop offset="50%" stop-color="#FFC107"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Outer glow -->
+  <circle cx="16" cy="16" r="13" fill="none" stroke="#FFD700" stroke-width="2" opacity="0.3" filter="url(#glow)"/>
+  <!-- Gear body -->
+  <path d="M16 6
+    L17.5 9.5 L16 11 L14.5 9.5 Z
+    M26 16
+    L22.5 14.5 L24 16 L22.5 17.5 Z
+    M16 26
+    L17.5 22.5 L16 20 L14.5 22.5 Z
+    M6 16
+    L9.5 14.5 L8 16 L9.5 17.5 Z
+    M11 8.5 L13 7 L15 8.5 L13 10 L11 10 Z
+    M21 8.5 L23 7 L25 8.5 L23 10 L21 10 Z
+    M21 23.5 L23 25 L25 23.5 L23 22 L21 22 Z
+    M11 23.5 L13 25 L15 23.5 L13 22 L11 22 Z
+    M8.5 11 L7 13 L8.5 15 L10 15 L10 13 Z
+    M8.5 21 L7 23 L8.5 25 L10 25 L10 23 Z
+    M22 11 L25 13 L24 15 L22 15 L22 13 Z
+    M22 21 L25 23 L24 25 L22 25 L22 23 Z"
+       fill="url(#gearGrad)" filter="url(#glow)"/>
+  <!-- Center hole -->
+  <circle cx="16" cy="16" r="4" fill="#1a1a2e" stroke="#FFD700" stroke-width="1"/>
+</svg>
