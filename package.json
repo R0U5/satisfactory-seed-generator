@@ -1,16 +1,46 @@
 {
   "name": "satisfactory-seed-generator",
-  "version": "0.1.0",
-  "description": "2D top-down HTML map seed generator for Satisfactory 1.2+ random game mode",
-  "type": "module",
+  "version": "1.0.1",
+  "description": "Satisfactory 1.2+ Random World Seed Map Generator",
+  "main": "main.js",
+  "type": "commonjs",
   "scripts": {
     "build": "esbuild src/demo.ts --bundle --outfile=dist/demo.js --format=esm --sourcemap",
     "typecheck": "tsc --noEmit",
-    "serve": "python3 -m http.server 8080"
+    "serve": "python3 -m http.server 8080",
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.satisfactory.seed-generator",
+    "productName": "Satisfactory Seed Generator",
+    "icon": "icon.ico",
+    "files": [
+      "main.js",
+      "index.html",
+      "favicon.svg",
+      "icon.ico",
+      "dist/demo.js",
+      "dist/demo.js.map",
+      "src/resources/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
   },
   "devDependencies": {
     "esbuild": "^0.24.0",
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^24.0.0"
   },
   "dependencies": {
     "node-fetch": "^3.3.2"
