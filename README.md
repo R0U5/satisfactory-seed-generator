@@ -36,12 +36,6 @@ frand = float_from_bits(0x3F800000 | (seed >> 9)) - 1.0
 
 **Important:** terrain and node *positions* never change between seeds — only the resource type and purity assigned to each fixed node. That matches Satisfactory 1.2's random node mode exactly.
 
-## Screenshots
-
-| Map view | Legend & controls |
-|---|---|
-![legend](docs/screenshots/seed-variation.png) |
-
 ## Project layout
 
 ```
