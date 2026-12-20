@@ -1,6 +1,6 @@
 # Satisfactory Seed Generator 1.0.2 - Windows packaging
 
-Download: [Satisfactory Seed Generator-Setup-1.0.0.exe](https://github.com/R0U5/Satisfactory-Seed-Generator/releases/download/v1.0.2/Satisfactory%20Seed%20Generator-Setup-1.0.0.exe)
+Download: [Satisfactory Seed Generator-Setup-1.0.2.exe](https://github.com/R0U5/Satisfactory-Seed-Generator/releases/download/v1.0.2/Satisfactory%20Seed%20Generator-Setup-1.0.2.exe)
 
 ## Summary
 
@@ -17,7 +17,7 @@ This installer is not code-signed (unless a signing certificate is supplied). Wi
 ## Verify the download
 
 ```powershell
-Get-FileHash .\Satisfactory Seed Generator-Setup-1.0.0.exe -Algorithm SHA256
+Get-FileHash .\Satisfactory Seed Generator-Setup-1.0.2.exe -Algorithm SHA256
 ```
 
 Compare the result with `SHA256SUMS.txt` published with the release. The hash must match exactly.
