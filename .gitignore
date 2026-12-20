@@ -1,6 +1,13 @@
 node_modules/
 launcher/node_modules/
 launcher/dist/
+packaging/go/web/
+dist/payload/
+dist/launcher.exe
+dist/version.json
+dist/*Setup*.exe
+dist/SHA256SUMS.txt
+dist/build/
 *.log
 .DS_Store
 Thumbs.db

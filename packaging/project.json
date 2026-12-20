@@ -1,0 +1,35 @@
+{
+  "appName": "Satisfactory Seed Generator",
+  "version": "1.0.2",
+  "stack": "node-web",
+  "entry": "index.html",
+  "entryCommand": "launcher.exe",
+  "icon": "icon.ico",
+  "accent": "#F5A623",
+  "needsGpu": false,
+  "needsNetwork": false,
+  "publisher": "R0U5",
+  "supportUrl": "https://github.com/R0U5/Satisfactory-Seed-Generator",
+  "updatesUrl": "https://github.com/R0U5/Satisfactory-Seed-Generator/releases",
+  "signing": {
+    "enabled": false,
+    "thumbprint": "",
+    "signTool": "signtool"
+  },
+  "launcher": {
+    "target": "app.exe",
+    "mutex": "SatisfactorySeedGenerator-SingleInstance",
+    "newConsole": false,
+    "waitForExit": true,
+    "selftestArg": "--selftest"
+  },
+  "bootstrap": {
+    "embeddedUrl": "",
+    "embeddedSha256": ""
+  },
+  "inno": {
+    "appId": "199cf429-1eb7-4143-b8dd-99b3d44d4aba",
+    "outputDir": "dist",
+    "installDir": "{localappdata}\\Programs\\Satisfactory Seed Generator"
+  }
+}
