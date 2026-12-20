@@ -73,8 +73,18 @@ if (-not $Iscc) {
 Assert-NoTokens $InstallerScript
 
 if ($Clean -and (Test-Path -LiteralPath $Dist)) {
-    Remove-Item -LiteralPath $Dist -Recurse -Force
-}
+        foreach ($path in @(
+            (Join-Path $Dist 'payload'),
+            (Join-Path $Dist 'launcher.exe'),
+            (Join-Path $Dist 'version.json'),
+            (Join-Path $Dist 'build')
+        )) {
+            if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Recurse -Force }
+        }
+        Get-ChildItem -LiteralPath $Dist -Filter '*Setup*.exe' -File -ErrorAction SilentlyContinue | Remove-Item -Force
+        $sums = Join-Path $Dist 'SHA256SUMS.txt'
+        if (Test-Path -LiteralPath $sums) { Remove-Item -LiteralPath $sums -Force }
+    }
 New-Item -ItemType Directory -Force -Path $Dist, $Payload, $AssetsDir | Out-Null
 
 Info "app=$($Project.appName) version=$($Project.version) stack=$($Project.stack)"
