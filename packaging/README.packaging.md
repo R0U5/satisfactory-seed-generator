@@ -7,7 +7,7 @@ Download: [Satisfactory Seed Generator-Setup-1.0.2.exe](https://github.com/R0U5/
 - Stack: Node/web static app; the installer carries the built `dist/demo.js`, resources, `index.html`, and `favicon.svg` in a Go WebView2 wrapper (`app.exe`).
 - Launcher: generic `launcher.exe` starts `app.exe`, enforces a single-instance mutex, logs, and supports `--selftest`; no user-installed Python or Node is required at runtime.
 - Installer: Inno Setup 6.x, per-user install under `%LOCALAPPDATA%\Programs\Satisfactory Seed Generator`, no elevation, real uninstaller, same AppId for in-place upgrades, `%APPDATA%` preserved on uninstall.
-- Validation: static checks run here; the Windows build, install/upgrade/uninstall matrix, and clean-VM check are pending on the Windows build host. This is not a clean-VM verified release until that matrix passes.
+- Validation: static checks pass; the Windows build and install/upgrade/uninstall matrix passed on the Windows build host (2026-12-20). A clean-VM check has not been run; this is not a clean-VM verified release until it is.
 - Must supply: a code-signing certificate if you want to remove the SmartScreen warning; otherwise ship unsigned with this note. WebView2 Runtime is required (Windows 10/11 normally includes it); if it is missing, install the Microsoft Edge WebView2 Runtime.
 
 ## SmartScreen / unsigned note
@@ -21,6 +21,8 @@ Get-FileHash .\Satisfactory Seed Generator-Setup-1.0.2.exe -Algorithm SHA256
 ```
 
 Compare the result with `SHA256SUMS.txt` published with the release. The hash must match exactly.
+
+Note: installer hashes vary between builds by design — `version.json` records `builtUtc` and Inno Setup embeds build timestamps. Always verify against the `SHA256SUMS.txt` published alongside the exact installer you downloaded; do not compare hashes across builds.
 
 ## Install / upgrade / uninstall
 
