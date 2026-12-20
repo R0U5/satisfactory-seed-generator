@@ -5,7 +5,7 @@
 AppId=199cf429-1eb7-4143-b8dd-99b3d44d4aba
 AppName=Satisfactory Seed Generator
 AppVersion=1.0.2
-AppVerLabel=Satisfactory Seed Generator 1.0.2
+AppVerName=Satisfactory Seed Generator 1.0.2
 AppPublisher=R0U5
 AppPublisherURL=https://github.com/R0U5/Satisfactory-Seed-Generator
 AppSupportURL=https://github.com/R0U5/Satisfactory-Seed-Generator
@@ -31,7 +31,6 @@ MinVersion=10.0
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 CloseApplications=yes
-RestartReplace=yes
 SetupLogging=yes
 UninstallDisplayIcon={app}\launcher.exe
 UninstallDisplayName=Satisfactory Seed Generator
@@ -44,12 +43,12 @@ ChangesAssociations=no
 ;SignedUninstaller=yes
 
 [Tasks]
-Name: "desktopicon"; Description: "{cm:CreateDesktopShortcut}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "..\dist\payload\"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "..\dist\launcher.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\dist\version.json"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\dist\payload\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs restartreplace
+Source: "..\dist\launcher.exe"; DestDir: "{app}"; Flags: ignoreversion restartreplace
+Source: "..\dist\version.json"; DestDir: "{app}"; Flags: ignoreversion restartreplace
 
 [Icons]
 Name: "{group}\Satisfactory Seed Generator"; Filename: "{app}\launcher.exe"; WorkingDir: "{app}"; Comment: "Launch Satisfactory Seed Generator"

@@ -47,6 +47,7 @@ function Resolve-Repo([string]$Path) {
 }
 
 $Repo = Resolve-Repo $RepoRoot
+$IsWindowsOs = ($env:OS -eq 'Windows_NT')
 $Packaging = Join-Path $Repo 'packaging'
 $Dist = Join-Path $Repo 'dist'
 $ProjectFile = Join-Path $Packaging 'project.json'
@@ -157,7 +158,7 @@ if (Test-Path -LiteralPath $InstallerScript) {
     $iss = Get-Content -LiteralPath $InstallerScript -Raw
     Check "installer per-user, no elevation" ($iss -match 'PrivilegesRequired=lowest') ""
     Check "installer closes applications on upgrade" ($iss -match 'CloseApplications=yes') ""
-    Check "installer restart-replaces on upgrade" ($iss -match 'RestartReplace=yes') ""
+    Check "installer restart-replaces on upgrade" ($iss -match 'restartreplace') ""
     Check "installer has AppMutex" ($iss -match 'AppMutex=') ""
     Check "installer has uninstall icon" ($iss -match 'UninstallDisplayIcon=') ""
     Check "installer writes version.json" ($iss -match 'version\.json') ""
@@ -208,7 +209,7 @@ if ($Installer -and (Test-Path -LiteralPath $Installer)) {
 # --- optional full Windows test --------------------------------------------
 if ($SkipVmTest) {
     Warn "full install/selftest/uninstall test skipped (-SkipVmTest)"
-} elseif (-not $IsWindows) {
+} elseif (-not $IsWindowsOs) {
     Warn "full install/selftest/uninstall test skipped (not Windows); Linux build cannot prove Windows behavior"
 } elseif (-not $Installer -or -not (Test-Path -LiteralPath $Installer)) {
     Warn "full install/selftest/uninstall test skipped (no installer)"
@@ -263,6 +264,6 @@ if ($script:Failures.Count -gt 0) {
 }
 
 Write-Host "VALIDATION PASSED (static checks"
-if ($SkipVmTest -or -not $IsWindows -or -not $Installer) { Write-Host ", full test not run)" -ForegroundColor Yellow }
+if ($SkipVmTest -or -not $IsWindowsOs -or -not $Installer) { Write-Host ", full test not run)" -ForegroundColor Yellow }
 else { Write-Host ", full Windows test passed)" -ForegroundColor Green }
 exit 0
